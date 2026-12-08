@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#f4f7f5">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon-192.png">
+  <title>Resort Admin</title>
+  <style>
+    *{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;background:#f4f7f5;font-family:Arial,sans-serif}
+    header{height:54px;display:flex;align-items:center;padding:0 16px;background:#fff;border-bottom:1px solid #e2eae5;color:#18352d;font-weight:700}
+    iframe{display:block;width:100%;height:calc(100% - 54px);border:0;background:#f4f7f5}
+    #setup{padding:20px;color:#18352d}#setup input{width:100%;padding:12px;border:1px solid #ccd8d0;border-radius:10px}
+    #setup button{padding:12px 16px;margin-top:10px;background:#176b50;color:white;border:0;border-radius:10px}
+  </style>
+</head>
+<body>
+<header>Resort Admin</header>
+<div id="setup">
+  <p>Before using the app, add your deployed Apps Script Web App URL to <b>config.js</b>.</p>
+</div>
+<iframe id="adminFrame" title="Private Resort Admin" hidden></iframe>
+<script src="config.js"></script>
+<script>
+if (typeof GAS_WEB_APP_URL === "string" && GAS_WEB_APP_URL.startsWith("https://script.google.com/")) {
+  const frame = document.getElementById("adminFrame");
+  frame.src = GAS_WEB_APP_URL + "?page=admin";
+  frame.hidden = false;
+  document.getElementById("setup").hidden = true;
+}
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js").catch(console.error));
+}
+</script>
+</body>
+</html>
